@@ -1,0 +1,7 @@
+<h2>4.4 Formulario Reactivo</h2>
+<form (ngSubmit)="enviar()">
+  <label>Nombre:</label>
+  <input [formControl]="nombre">
+  <button type="submit" [disabled]="nombre.invalid">Enviar</button>
+</form>
+

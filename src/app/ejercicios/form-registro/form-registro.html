@@ -1,0 +1,30 @@
+<h2>4.5 Formulario de Registro</h2>
+
+<form [formGroup]="registroForm" (ngSubmit)="registrar()">
+  <div>
+    <label>Email:</label>
+    <input formControlName="email" placeholder="ejemplo@correo.com">
+    
+    @if (registroForm.get('email')?.invalid && registroForm.get('email')?.touched) {
+      <span style="color: red;">
+        @if (registroForm.get('email')?.errors?.['required']) { El email es obligatorio. }
+        @else if (registroForm.get('email')?.errors?.['email']) { Formato de email no válido. }
+      </span>
+    }
+  </div>
+
+  <div>
+    <label>Password:</label>
+    <input type="password" formControlName="password">
+    
+    @if (registroForm.get('password')?.invalid && registroForm.get('password')?.touched) {
+      <span style="color: red;">
+        @if (registroForm.get('password')?.errors?.['required']) { La contraseña es obligatoria. }
+        @else if (registroForm.get('password')?.errors?.['minlength']) { Mínimo 6 caracteres. }
+      </span>
+    }
+  </div>
+
+  <button type="submit" [disabled]="registroForm.invalid">Registrar</button>
+</form>
+

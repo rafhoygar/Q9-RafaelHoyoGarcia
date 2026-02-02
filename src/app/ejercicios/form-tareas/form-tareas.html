@@ -1,0 +1,56 @@
+<div class="form-container">
+  <h2>4.6 Crear nueva tarea</h2>
+
+  <form [formGroup]="tareaForm" (ngSubmit)="crearTarea()">
+    <label>Nombre de la tarea</label>
+    <input type="text" formControlName="nombre">
+    <small *ngIf="tareaForm.get('nombre')?.invalid && tareaForm.get('nombre')?.touched">
+      El nombre es obligatorio
+    </small>
+
+    <label>Fecha inicio</label>
+    <input type="date" formControlName="fechaInicio">
+    <small *ngIf="tareaForm.get('fechaInicio')?.invalid && tareaForm.get('fechaInicio')?.touched">
+      La fecha de inicio es obligatoria
+    </small>
+
+    <label>Fecha fin</label>
+    <input type="date" formControlName="fechaFin">
+    <small *ngIf="tareaForm.get('fechaFin')?.invalid && tareaForm.get('fechaFin')?.touched">
+      La fecha fin es obligatoria
+    </small>
+
+    <label>Prioridad</label>
+<div class="radio-group">
+  <label>
+    <input type="radio" formControlName="prioridad" class="radio" id="alta" value="Alta">
+    <span></span> Alta
+  </label>
+  <label>
+    <input type="radio" formControlName="prioridad" class="radio" id="media" value="Media">
+    <span></span> Media
+  </label>
+  <label>
+    <input type="radio" formControlName="prioridad" class="radio" id="baja" value="Baja">
+    <span></span> Baja
+  </label>
+</div>
+
+
+    <label>Estado</label>
+    <select formControlName="estado">
+      <option value="TO-DO">TO-DO</option>
+      <option value="DOING">DOING</option>
+      <option value="DONE">DONE</option>
+    </select>
+
+    <label>Descripción</label>
+    <textarea formControlName="descripcion"></textarea>
+
+    <div class="buttons">
+      <button type="submit" [disabled]="tareaForm.invalid">Crear</button>
+      <button type="reset" (click)="tareaForm.reset()">Limpiar</button>
+    </div>
+  </form>
+</div>
+
